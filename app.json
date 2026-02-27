@@ -2,11 +2,10 @@
   "expo": {
     "name": "LokalMusicPlayer",
     "slug": "LokalMusicPlayer",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -20,11 +19,31 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.maaz25.LokalMusicPlayer"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "99596ab0-ea65-4cea-84b9-aee75a4a68be"
+      }
+    },
+    "plugins": [
+       [
+    "expo-build-properties",
+    {
+      "android": {
+        "newArchEnabled": true,
+        "edgeToEdgeEnabled": true
+      },
+      "ios": {
+        "newArchEnabled": true
+      }
     }
+  ]
+       
+    ]
   }
 }
