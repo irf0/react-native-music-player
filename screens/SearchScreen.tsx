@@ -11,7 +11,7 @@ import { normalizedSongDataForDispatch } from '../utils/songDataUtils'
 const TABS = ["Songs", "Artists", "Albums"];
 
 const SearchScreen = ({ navigation }: any) => {
-    const setCurrentSong = usePlayerStore(state => state.setCurrentSong);
+    const setQueue = usePlayerStore(state => state.setQueue);
     const play = usePlayerStore(state => state.play);
     const { recentSearches, addToHistory, removeItem, clearAll } = searchHistory()
     const [searchQuery, setSearchQuery] = useState("")
@@ -46,9 +46,12 @@ const SearchScreen = ({ navigation }: any) => {
     }
 
     //passing one song data (clicked one) and normalize the data
-    const handleNavigationToPlayer = async (item: any) => {
-        const normalized = normalizedSongDataForDispatch(item);
-        await setCurrentSong(normalized);
+    const handleNavigationToPlayer = async (item: any, index: number) => {
+        const normalizedSongs = songs.map(song =>
+            normalizedSongDataForDispatch(song)
+        );
+
+        await setQueue(normalizedSongs, index);
         await play();
         navigation.navigate("Player");
     };
@@ -125,20 +128,18 @@ const SearchScreen = ({ navigation }: any) => {
                     {/* list below the serachbar */}
 
                     {loading ? <ActivityIndicator /> :
-
                         <FlatList
                             data={songs}
                             keyExtractor={(item) => item.id}
                             refreshing={loading}
                             onRefresh={loadSongs}
-                            renderItem={({ item }) => (
+                            renderItem={({ item, index }) => (
                                 <>
                                     {/* {console.log("from item", item)} */}
                                     {item?.length !== 0 || item?.name !== undefined ? (
                                         <TouchableOpacity
                                             style={styles.item}
-                                            onPress={() => handleNavigationToPlayer(item)}
-                                        >
+                                            onPress={() => handleNavigationToPlayer(item, index)}                                       >
                                             {/* conditional image rendering */}
                                             <Image
                                                 source={{

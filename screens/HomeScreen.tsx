@@ -16,7 +16,7 @@ const TABS = ["Suggested", "Songs", "Artists", "Albums"];
 const DEFAULT_QUERY = "hollywood";
 
 const HomeScreen = ({ navigation }: any) => {
-    const setCurrentSong = usePlayerStore(state => state.setCurrentSong);
+    const setQueue = usePlayerStore(state => state.setQueue);
     const play = usePlayerStore(state => state.play);
     const [activeTab, setActiveTab] = useState("Songs");
     const [items, setItems] = useState<any[]>([]);
@@ -67,19 +67,22 @@ const HomeScreen = ({ navigation }: any) => {
         resetAndLoad();
     };
 
-    const handleNavigationToPlayer = async (item: any) => {
-        const normalized = normalizedSongDataForDispatch(item);
-        await setCurrentSong(normalized);
+    const handleNavigationToPlayer = async (item: any, index: number) => {
+        const normalizedSongs = items.map(song =>
+            normalizedSongDataForDispatch(song)
+        );
+
+        await setQueue(normalizedSongs, index);
         await play();
         navigation.navigate("Player");
-    }
-    const renderItem = ({ item }: any) => {
+    };
+    const renderItem = ({ item, index }: any) => {
         const imageUri = item?.image?.[1]?.url;
 
         return (
             <TouchableOpacity
                 style={styles.item}
-                onPress={() => handleNavigationToPlayer(item)}
+                onPress={() => handleNavigationToPlayer(item, index)}
             >
                 <Image
                     source={{ uri: imageUri }}

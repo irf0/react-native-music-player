@@ -4,26 +4,37 @@ import { StyleSheet, Text, View } from 'react-native';
 import RootNavigator from './navigation/RootNavigator';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useEffect } from 'react';
-import { Audio } from 'expo-av';
+import { Audio } from "expo-av";
 import MiniPlayer from './components/MiniPlayer';
-import TrackPlayer from 'react-native-track-player';
+import { usePlayerStore } from './store/playerStore';
 
 export default function App() {
-  // AppRegistry.registerComponent(...);
-  TrackPlayer.registerPlaybackService(() => require('./service'));
-  // useEffect(() => {
-  //   const setupAudio = async () => {
-  //     await Audio.setAudioModeAsync({
-  //       staysActiveInBackground: true,
-  //       playsInSilentModeIOS: true,
-  //       shouldDuckAndroid: true,
-  //       interruptionModeIOS: 1,
-  //       interruptionModeAndroid: 1,
-  //     });
-  //   };
+  const initAudioMode = usePlayerStore(state => state.initAudioMode);
+  const loadQueue = usePlayerStore(state => state.loadQueueFromLocalStorage);
 
-  //   setupAudio();
-  // }, []);
+  useEffect(() => {
+    const init = async () => {
+      await initAudioMode();
+      await loadQueue();
+    };
+
+    init();
+  }, []);
+
+  useEffect(() => {
+    const setupAudio = async () => {
+      await Audio.setAudioModeAsync({
+        staysActiveInBackground: true,
+        playsInSilentModeIOS: true,
+        shouldDuckAndroid: true,
+        interruptionModeIOS: 1,
+        interruptionModeAndroid: 1,
+      });
+    };
+
+    setupAudio();
+  }, []);
+
   return (
     <GestureHandlerRootView>
       <NavigationContainer>

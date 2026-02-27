@@ -22,6 +22,10 @@ import Slider from "@react-native-community/slider";
 export default function PlayerScreen({ navigation }: any,) {
     const currentSong = usePlayerStore(state => state.currentSong);
     const isPlaying = usePlayerStore(state => state.isPlaying);
+    const isRepeat = usePlayerStore(state => state.isRepeat);
+    const toggleRepeat = usePlayerStore(state => state.toggleRepeat);
+    const next = usePlayerStore(state => state.next);
+    const previous = usePlayerStore(state => state.previous);
     const toggle = usePlayerStore(state => state.toggle);
     const position = usePlayerStore(state => state.position);
     const duration = usePlayerStore(state => state.duration);
@@ -69,7 +73,6 @@ export default function PlayerScreen({ navigation }: any,) {
 
             {/* SEEK BAR */}
             <View style={styles.progressContainer}>
-                {/* Todo : currentSong - currentPos */}
                 <Text style={styles.time}>{formatSongTime(position / 1000)}</Text>
                 <Slider
                     style={styles.progressBar}
@@ -90,7 +93,7 @@ export default function PlayerScreen({ navigation }: any,) {
 
             {/* CONTROLS */}
             <View style={styles.controls}>
-                <TouchableOpacity activeOpacity={0.5}>
+                <TouchableOpacity onPress={previous} activeOpacity={0.5}>
                     <Ionicons name="play-skip-back" size={26} color="#000" />
                 </TouchableOpacity>
 
@@ -127,7 +130,7 @@ export default function PlayerScreen({ navigation }: any,) {
                     </Animated.View>
                 </TouchableOpacity>
 
-                <TouchableOpacity activeOpacity={0.5}>
+                <TouchableOpacity onPress={next} activeOpacity={0.5}>
                     <Ionicons name="play-skip-forward" size={26} color="#000" />
                 </TouchableOpacity>
             </View>
@@ -135,7 +138,9 @@ export default function PlayerScreen({ navigation }: any,) {
             {/* BOTTOM ICONS */}
             <View style={styles.bottomIcons}>
                 <Feather name="shuffle" size={20} color="#000" />
-                <Feather name="clock" size={20} color="#000" />
+                <TouchableOpacity onPress={toggleRepeat}>
+                    <Feather name="repeat" size={20} color={isRepeat ? "#ff8c00" : "#000"} />
+                </TouchableOpacity>
                 <MaterialIcons name="cast" size={20} color="#000" />
                 <Feather name="list" size={20} color="#000" />
             </View>

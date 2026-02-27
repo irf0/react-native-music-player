@@ -10,15 +10,26 @@ export type Song = {
 
 export type PlayerState = {
     currentSong: Song | null;
+    isRepeat: boolean
     isPlaying: boolean;
     sound: any | null,
     position: number,
     duration: number,
     isBuffering: boolean,
-    seekTo: any
+    seekTo: any,
+    queue: any,
+    currentIndex: number,
+
 
     setCurrentSong: (song: Song) => void;
     play: () => void;
     pause: () => void;
     toggle: () => void;
+    setQueue: (songs: Song[], startIndex?: number) => Promise<void>;
+    next: () => Promise<void>;
+    previous: () => Promise<void>;
+    saveQueueToLocalStorage: () => Promise<void>;
+    loadQueueFromLocalStorage: () => Promise<void>;
+    initAudioMode: () => Promise<void>;
+    toggleRepeat: () => void;
 };

@@ -35,11 +35,11 @@
     "expo-build-properties",
     {
       "android": {
-        "newArchEnabled": true,
-        "edgeToEdgeEnabled": true
+        "newArchEnabled": false,
+        "edgeToEdgeEnabled": false
       },
       "ios": {
-        "newArchEnabled": true
+        "newArchEnabled": false
       }
     }
   ]
