@@ -14,9 +14,9 @@ import {
     MaterialIcons,
     FontAwesome,
 } from "@expo/vector-icons";
-import { usePlayerStore } from "../../store/playerStore";
-import { animateJump, animatePlayButton } from "../../animations/playerScreenAnims";
-import { formatSongTime } from "../../utils/timesUtils";
+import { usePlayerStore } from "../store/playerStore";
+import { animateJump, animatePlayButton } from "../animations/playerScreenAnims";
+import { formatSongTime } from "../utils/timesUtils";
 import Slider from "@react-native-community/slider";
 
 export default function PlayerScreen({ navigation }: any,) {
@@ -180,6 +180,7 @@ const styles = StyleSheet.create({
         fontSize: 22,
         fontWeight: "600",
         textAlign: "center",
+        color: "black"
     },
 
     subtitle: {

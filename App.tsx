@@ -1,9 +1,8 @@
+import { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import RootNavigator from './navigation/RootNavigator';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { useEffect } from 'react';
 import { Audio } from "expo-av";
 import MiniPlayer from './components/MiniPlayer';
 import { usePlayerStore } from './store/playerStore';
@@ -17,7 +16,6 @@ export default function App() {
       await initAudioMode();
       await loadQueue();
     };
-
     init();
   }, []);
 

@@ -75,6 +75,7 @@ const SearchScreen = ({ navigation }: any) => {
                         onChangeText={setSearchQuery}
                         onSubmitEditing={handleAddToSearchHistory}
                         placeholder="Search songs..."
+                        placeholderTextColor={"#000"}
                         style={styles.input}
                         returnKeyType="search"
                     />
@@ -213,6 +214,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 15,
         fontWeight: "500",
+        color: "black"
     },
     subtitle: {
         fontSize: 13,
@@ -224,9 +226,13 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: "#f2f2f2",
+        backgroundColor: "#cbcaca",
         borderRadius: 10,
         paddingHorizontal: 12,
+        borderEndEndRadius: 8,
+        borderTopEndRadius: 8,
+        borderTopLeftRadius: 8,
+        borderStartEndRadius: 8
     },
 
     input: {
@@ -237,6 +243,7 @@ const styles = StyleSheet.create({
 
     backIcon: {
         marginRight: 10,
+        color: "#000"
     },
     tabsContainer: {
         flexDirection: "row",
@@ -275,7 +282,8 @@ const styles = StyleSheet.create({
         paddingVertical: 5
     },
     recentSearchItemText: {
-        fontSize: 16
+        fontSize: 16,
+        color: "#000"
     },
     clearAllContainer: {
         flexDirection: "row",
@@ -288,7 +296,8 @@ const styles = StyleSheet.create({
         color: "#ff8c00"
     },
     recentText: {
-        fontSize: 17
+        fontSize: 17,
+        color: "#000"
     }
 
 });

@@ -2,8 +2,8 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons, SimpleLineIcons } from "@expo/vector-icons";
 import HomeScreen from "../screens/HomeScreen";
 import QueueScreen from "../screens/QueueScreen";
-import PlayerScreen from "../screens/player/PlayerScreen";
-import SettingsScreen from "../screens/settings/SettingsScreen";
+import PlayerScreen from "../screens/PlayerScreen";
+import SettingsScreen from "../screens/SettingsScreen";
 import FavouritesScreen from "../screens/FavouritesScreen";
 
 const Tab = createBottomTabNavigator();

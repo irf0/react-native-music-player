@@ -120,6 +120,7 @@ const HomeScreen = ({ navigation }: any) => {
                 <Ionicons
                     name="search"
                     size={24}
+                    color="#000"
                     onPress={() => navigation.navigate("Search")}
                 />
             </View>
@@ -191,6 +192,8 @@ const styles = StyleSheet.create({
     header: {
         fontSize: 22,
         fontWeight: "600",
+        color: "#000"
+
     },
 
     tabsContainer: {
@@ -241,12 +244,14 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 15,
         fontWeight: "500",
+        color: "#000"
     },
 
     subtitle: {
         fontSize: 13,
         color: "gray",
         marginTop: 2,
+
     },
 
     loading: {
